@@ -127,14 +127,6 @@ struct MainTabView: View {
         guard let host = url.host()?.lowercased() else { return }
 
         switch host {
-        case "simulate-location", "set-location":
-            confirmSimulatedLocation(from: url)
-        case "location", "location-simulation":
-            if coordinate(from: url) == nil {
-                openFeature(id: AppFeature.location.id)
-            } else {
-                confirmSimulatedLocation(from: url)
-            }
         case "clear-location", "stop-location":
             pendingLocationAction = .clear
         default:
